@@ -173,14 +173,6 @@ Windows-da çıxış kanalı CP1252 kodlaşdırmasından istifadə edəndə bəz
 
 ## Süni intellektdən istifadə
 
-Codex-dən istifadə etdiyim mərhələlər və sorğuların qısa məzmunu aşağıda verilib.
-
-| Mərhələ | Sorğunun məzmunu | Görülən iş |
-|---|---|---|
-| Planlaşdırma | Tapşırığın tələblərini ayır və iş planı qur. | Portfolio mövzuları və Variant B üçün görüləcək işlər müəyyənləşdirildi. |
-| Proqramlaşdırma və hesabat | Əvvəlki laboratoriyaları nəzərə alaraq layihəni Python-da hazırla və ikinci kurs səviyyəsində izah et. | Codex mağaza proqramını, növbə, kataloq və ağac nümunələrini, testləri, ölçmə və qrafik kodunu, hesabatı hazırladı. Bağlı siyahının alqoritmi Lab 1 işimdəndir. |
-| Yoxlama və düzəliş | Kodu işə sal, səhvləri tap və tapşırıqda çatışmayan hissələri tamamla. | Codex testləri və ölçmələri işə saldı, ağaca əlavəetməni və mətn çıxışını düzəltdi, dörd yeni testlə nəticəni yoxladı. |
-
 ### Nümunə promptlar
 
 Aşağıdakı 30 prompt layihə hazırlandıqdan sonra mövzuları məşq etmək üçün tərtib olunub.
