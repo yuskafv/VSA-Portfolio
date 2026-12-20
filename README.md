@@ -128,4 +128,9 @@ Qrafiki yeniləmək üçün ölçmədən sonra `python -m pip install matplotlib
 
 ## Süni intellektdən istifadə
 
-Tapşırığın tələblərini ayırmaq və iş planını qurmaq üçün Codex-ə müraciət etdim. İlk sorğumdan bir hissə “ilk once menim bu promtu gelistir” idi. Sonra “men rahatliq baximdindan piton isteyirem” yazıb əvvəlki laboratoriyaları və quizləri göndərdim. Codex bu materiallar əsasında Python nümunələrini və mini-case kodunu hazırladı, testləri və vaxt ölçmələrini icra etdi, qrafiki və hesabatı tərtib etdi. Bağlı siyahının kodu əvvəlki repodan dəyişdirilmədən götürülüb.
+Codex-ə verdiyim sorğuların qısa məzmunu belə idi.
+
+- Tapşırığın şərtlərini təhlil et və iş planı hazırla.
+- Əvvəlki laboratoriyaları nəzərə alaraq layihəni Python-da hazırla. İzahları ikinci kurs səviyyəsində yaz.
+
+Bağlı siyahı üçün öz Lab 1 kodumdan istifadə etdim. Codex digər Python nümunələrini və mağaza proqramını yazdı, testləri və vaxt ölçmələrini apardı, nəticələri qrafik və hesabat şəklində təqdim etdi.
