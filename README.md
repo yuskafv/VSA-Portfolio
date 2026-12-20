@@ -154,31 +154,47 @@ Lab 1-dən götürülən bağlı siyahı istisna olmaqla, Python kodunu və hesa
 
 ### AI üçün 25 nümunə sual
 
-1. İki məhsulun qiyməti eynidirsə, onların yerinin dəyişdiyini necə yoxlaya bilərəm?
-2. Qiyməti 19.99 əvəzinə 1999 qəpik kimi saxlamağın nə üstünlüyü var?
-3. Məhsullar əvvəlcədən reytinqə görə düzülməyibsə, stabil çeşidləmə bunu düzəldəcək?
-4. Insertion Sort-un [25, 25, 8] üzərində necə işlədiyini addım-addım göstərə bilərsən?
-5. Insertion Sort-da `>` yerinə `>=` yazsam, nə dəyişər?
-6. Merge Sort-da niyə `len(a) < 2` yazırıq? Təkcə `len(a) == 1` kifayət etmir?
-7. İki qiymət bərabər olanda Merge Sort niyə soldakı məhsulu götürür?
-8. Siyahıda 5 məhsul varsa, Merge Sort onu necə iki hissəyə bölür?
-9. Quick Sort-un eyni qiymətli məhsulların sırasını pozduğu sadə bir nümunə göstərə bilərsən?
-10. Dayaq elementi həmişə ortadan seçsəm, Quick Sort yenə də yavaş işləyə bilər?
-11. Quick Sort-da niyə bir hissə üçün rekursiyadan, digəri üçün dövrdən istifadə olunur?
-12. Sıralanmamış siyahıda ikili axtarış etsəm, hansı halda səhv cavab alaram?
-13. [8, 25, 25, 49] siyahısında ilk 25-in indeksini necə tapa bilərəm?
-14. 10–30 manat aralığını axtarıram, amma 10 manatlıq məhsul yoxdur. Axtarış haradan başlamalıdır?
-15. `lower_bound` funksiyasında niyə `hi = len(a)` yazılır? Son indeks `len(a) - 1` deyil?
-16. Bütün məhsullar seçdiyim aralığa düşsə, axtarış yenə O(log n) vaxt aparacaq?
-17. Bağlı siyahını tərsinə çevirəndə növbəti düyünü ayrıca dəyişəndə saxlamasam, nə baş verər?
-18. Dayanacağa əvvəl 65, sonra 70 yaşlı sərnişin gəlsə, hansı birinci minməlidir?
-19. Python-da `pop(0)` niyə böyük siyahılarda gec işləyir?
-20. İki kitab eyni həş xanasına düşəndə birini digərinin üzərinə yazmadan necə saxlaya bilərəm?
-21. İkili axtarış ağacına ədədləri artan sıra ilə əlavə etsəm, axtarış niyə yavaşlayar?
-22. İki çeşidləmə alqoritmini müqayisə edəndə hər ikisinə eyni siyahını vermək olar, yoxsa surətini çıxarmalıyam?
-23. Python-da yalnız çeşidləməyə sərf olunan vaxtı millisaniyə ilə necə ölçə bilərəm?
-24. Θ ilə orta halın fərqini Insertion Sort üzərində izah edə bilərsən?
-25. Məhsul sayı iki dəfə artanda Insertion Sort-un vaxtı niyə təxminən dörd dəfə artır?
+Aşağıdakı promptlar layihəni addım-addım hazırlamaq üçün nümunələrdir. Hər növbəti sualı verəndə əvvəlki addımda yazdığın kodu da paylaşa bilərsən.
+
+#### Mağaza və məhsullar
+
+1. Python-da kiçik bir mağaza proqramı yazıram. Məhsulun ID-si, adı, qiyməti və reytinqi olsun. Bunun üçün sadə bir `Product` sinfi necə yaza bilərəm?
+2. Qiyməti qəpiklə saxlamaq istəyirəm. Elə et ki, 0 qəbul olunsun, mənfi qiymət yazanda isə `ValueError` çıxsın.
+3. Siçan və qulaqlıq 25 manat, kabel 8 manat, klaviatura 49 manatdır. Bu məhsullardan reytinqi yüksək olanın əvvəl gəldiyi bir siyahı düzəlt. Siçanın reytinqi 4.9, qulaqlığınkı 4.6 olsun.
+
+#### Qiymətə görə sıralama
+
+4. Hazır `sort()` və `sorted()` funksiyalarından istifadə etmədən məhsulları ucuzdan bahaya necə düzə bilərəm? Əvvəlcə Insertion Sort ilə yaz.
+5. Kabel 8 manatdır, amma siyahıda üçüncüdür. Insertion Sort onu birinci yerə gətirəndə hansı məhsullar sağa sürüşür? Dövrün hər addımını göstər.
+6. İstəyirəm ki, qiymətə görə sıralayandan sonra siçan yenə qulaqlıqdan əvvəl gəlsin. Kodumda `>=` yazmışam. Bu şərti necə düzəldim?
+7. İndi həmin siyahı üçün Merge Sort yazmağa kömək et. Əvvəlcə siyahını iki yerə bölən hissəni yaz və rekursiyanın harada dayandığını izah et.
+8. İki sıralanmış hissəni birləşdirən kodu da əlavə et. Solda siçan, sağda qulaqlıq olsa, qiymətləri eyni olanda əvvəl soldakını götür.
+9. Müqayisə üçün Quick Sort da yazaq. Ortadakı məhsulun qiymətini dayaq kimi seç. Soldan və sağdan başlayan iki indeksin necə hərəkət etdiyini göstər.
+10. Quick Sort-da hər iki hissə üçün funksiyanı yenidən çağırıram. Kodu necə dəyişə bilərəm ki, yalnız kiçik hissə üçün rekursiya işləsin, böyük hissə isə dövrlə davam etsin?
+
+#### Qiymət filtri
+
+11. Sıralanmış qiymətlər `[800, 2500, 2500, 4900]` şəklindədir. İkili axtarışla birinci 2500-ün indeksini necə tapım? Funksiya məhsul siyahısı ilə işləsin.
+12. Ən aşağı qiymət kimi 1000 yazanda siyahıda bu qiymət yoxdur. `lower_bound` funksiyasını elə yaz ki, 1000-dən baha olan ilk məhsulun indeksini qaytarsın. Belə məhsul da yoxdursa, nə qaytarmalıdır?
+13. `lower_bound` funksiyasından istifadə edib `price_range` yaz. 800 və 2500 versəm, kabel, siçan və qulaqlıq nəticədə görünsün. Hər iki sərhədi nəzərə al.
+14. Proqramı `python shop.py 800 2500` əmri ilə işlətmək istəyirəm. Bu iki ədədi terminaldan necə oxuyum? Birinci ədəd mənfidirsə və ya ikincidən böyükdürsə, səhv mesajı göstər.
+15. Tapılan məhsulların adını, qiymətini və reytinqini ayrı sütunlarda çap et. 2500 qəpik ekranda `25.00 AZN` kimi görünsün. Heç nə tapılmasa, bunu da yaz.
+
+#### Laboratoriya tapşırıqları
+
+16. Lab 1-də yazdığım bağlı siyahının kodunu göndərirəm. `reverse` funksiyasını üç düyün üzərində izah et. Hər addımda növbəti düyünü harada saxladığımı göstər.
+17. Avtobusa əvvəlcə yaşı 65 və daha çox olanlar minməlidir. Hər qrupda kim tez gəlibsə, o da tez minsin. Bunu iki növbə ilə Python-da necə yazım?
+18. Kitabları ISBN-ə görə tapmaq üçün sadə həş cədvəli yaz. İki kitab eyni xanaya düşəndə hər ikisini orada saxla və axtarışın necə işlədiyini göstər.
+19. İkili axtarış ağacına 8, 3 və 10 əlavə etmək, sonra 3-ü axtarmaq istəyirəm. `insert` və `contains` funksiyalarını yaz və hansı düyünlərə baxıldığını göstər.
+
+#### Testlər və vaxt ölçmələri
+
+20. `unittest` ilə hər üç sıralama funksiyasını necə yoxlayım? Boş siyahı, tək məhsul, artan və azalan qiymətlər üçün testlər yaz.
+21. Qiymətlər düz sıralansa da, eyni qiymətli iki məhsul yerini dəyişə bilər. Bunu məhsulların ID-ləri ilə yoxlayan test yaz. Hər üç üsulun nəticəsini müqayisə et.
+22. Vaxt ölçmək üçün 100, 1000, 5000 və 10000 məhsuldan ibarət siyahılar yarat. Hər ölçü üçün qiymətlər bir dəfə təsadüfi, bir dəfə artan, bir dəfə də azalan sırada olsun. Bəzi qiymətlər təkrarlansın.
+23. Hər alqoritmi eyni siyahının ayrıca surətində üç dəfə işə sal. `perf_counter_ns()` ilə yalnız sıralama vaxtını ölç. Nəticəni millisaniyəyə necə çevirim?
+24. Üç ölçməni və onların ortasını `results/times.csv` faylına yaz. Eyni qiymətli məhsulların ilkin sırasının neçə sınaqda qorunduğunu da ayrıca sütunda göstər.
+25. CSV faylını oxuyub `matplotlib` ilə hər giriş sırası üçün ayrıca qrafik çək. Üfüqi oxda məhsul sayı, şaquli oxda orta vaxt olsun. Vaxtlar çox fərqləndiyi üçün loqarifmik miqyasdan istifadə et və şəkli `results/times.png` kimi saxla.
 
 ## Əlavə video dərslər
 
