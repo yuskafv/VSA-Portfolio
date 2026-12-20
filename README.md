@@ -128,9 +128,11 @@ Qrafiki yeniləmək üçün ölçmədən sonra `python -m pip install matplotlib
 
 ## Süni intellektdən istifadə
 
-Codex-ə verdiyim sorğuların qısa məzmunu belə idi.
+Bağlı siyahı üçün öz Lab 1 kodumdan istifadə etdim. Codex digər Python nümunələrini və mağaza proqramını yazdı, testləri və vaxt ölçmələrini apardı, qrafiki və hesabatı hazırladı.
 
-- Tapşırığın şərtlərini təhlil et və iş planı hazırla.
-- Əvvəlki laboratoriyaları nəzərə alaraq layihəni Python-da hazırla. İzahları ikinci kurs səviyyəsində yaz.
+### Mövzunu öyrənmək üçün nümunə suallar
 
-Bağlı siyahı üçün öz Lab 1 kodumdan istifadə etdim. Codex digər Python nümunələrini və mağaza proqramını yazdı, testləri və vaxt ölçmələrini apardı, nəticələri qrafik və hesabat şəklində təqdim etdi.
+- Merge Sort-da qiymətlər bərabər olanda niyə soldakı məhsulu seçirik?
+- Quick Sort eyni qiymətli iki məhsulun sırasını necə dəyişə bilər?
+- İkili axtarışla eyni qiymətli məhsulların birincisini necə tapa bilərəm?
+- Python-da yalnız çeşidləməyə sərf olunan vaxtı millisaniyə ilə necə ölçə bilərəm?
