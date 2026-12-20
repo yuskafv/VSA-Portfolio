@@ -150,35 +150,35 @@ Ona görə proqramda siyahı Merge Sort ilə sıralanır. Qiymətlər dəyişmə
 
 ## Süni intellektdən istifadə
 
-Bağlı siyahı üçün öz Lab 1 kodumdan istifadə etdim. Codex digər Python nümunələrini və mağaza proqramını yazdı, testləri və vaxt ölçmələrini apardı, qrafiki və hesabatı hazırladı.
+Lab 1-dən götürülən bağlı siyahı istisna olmaqla, Python kodunu və hesabatı Codex hazırladı. Testləri və vaxt ölçmələrini də Codex icra etdi.
 
 ### AI üçün 25 nümunə sual
 
-1. Qiymətlər düz sıralanıbsa, nəticə necə səhv ola bilər?
-2. Qiymət niyə qəpiklə saxlanır?
-3. Stabil çeşidləmə eyni qiymətli məhsulları avtomatik olaraq reytinqə görə düzürmü?
-4. Insertion Sort [25, 25, 8] siyahısında neçə sürüşdürmə edir?
-5. Insertion Sort-da `>` işarəsini `>=` ilə əvəz etsək, nə dəyişər?
-6. Merge Sort-da rekursiya nə vaxt dayanır?
-7. Merge Sort bərabər qiymətlərdə niyə sol tərəfi seçir?
-8. Merge Sort [A25, B25, C8] siyahısını necə bölüb birləşdirir?
-9. Eyni nümunədə Quick Sort hansı addımda sıranı pozur?
-10. Quick Sort-da ortadakı elementi seçmək həmişə bərabər bölgü verirmi?
-11. Niyə Quick Sort yalnız kiçik hissə üçün özünü çağırır?
-12. İkili axtarışdan əvvəl siyahı niyə sıralanır?
-13. `lower_bound` [8, 25, 25, 49] siyahısında ilk 25-in indeksini necə tapır?
-14. Aşağı sərhəd 10 manatdırsa, siyahıda 10 mütləq olmalıdır?
-15. Niyə `hi` başlanğıcda `len(a)` olur?
-16. İnterval axtarışı həmişə O(log n) çəkir?
-17. Bağlı siyahını tərsinə çevirəndə növbəti düyünü niyə yadda saxlayırıq?
-18. Dayanacağa 64, 65 və 70 yaşlı sərnişinlər bu sıra ilə gəlsə, kim birinci minər?
-19. Növbədən ilk sərnişini çıxarmaq niyə vaxt aparır?
-20. 101 və 104 eyni həş xanasına düşürsə, kitablar necə ayrılır?
-21. BST-yə 8, 3, 10, 6 əlavə ediləndə 7-ni necə axtarırıq?
-22. Performans testlərində 108 icra sayı necə hesablanıb?
-23. Vaxt ölçməsinə niyə siyahının surətini çıxarmaq daxil edilmir?
-24. Θ orta hal deməkdir?
-25. Təsadüfi girişdə 5 000-dən 10 000 məhsula keçəndə nə dəyişdi?
+1. İki məhsulun qiyməti eynidirsə, onların yerinin dəyişdiyini necə yoxlaya bilərəm?
+2. Qiyməti 19.99 əvəzinə 1999 qəpik kimi saxlamağın nə üstünlüyü var?
+3. Məhsullar əvvəlcədən reytinqə görə düzülməyibsə, stabil çeşidləmə bunu düzəldəcək?
+4. Insertion Sort-un [25, 25, 8] üzərində necə işlədiyini addım-addım göstərə bilərsən?
+5. Insertion Sort-da `>` yerinə `>=` yazsam, nə dəyişər?
+6. Merge Sort-da niyə `len(a) < 2` yazırıq? Təkcə `len(a) == 1` kifayət etmir?
+7. İki qiymət bərabər olanda Merge Sort niyə soldakı məhsulu götürür?
+8. Siyahıda 5 məhsul varsa, Merge Sort onu necə iki hissəyə bölür?
+9. Quick Sort-un eyni qiymətli məhsulların sırasını pozduğu sadə bir nümunə göstərə bilərsən?
+10. Dayaq elementi həmişə ortadan seçsəm, Quick Sort yenə də yavaş işləyə bilər?
+11. Quick Sort-da niyə bir hissə üçün rekursiyadan, digəri üçün dövrdən istifadə olunur?
+12. Sıralanmamış siyahıda ikili axtarış etsəm, hansı halda səhv cavab alaram?
+13. [8, 25, 25, 49] siyahısında ilk 25-in indeksini necə tapa bilərəm?
+14. 10–30 manat aralığını axtarıram, amma 10 manatlıq məhsul yoxdur. Axtarış haradan başlamalıdır?
+15. `lower_bound` funksiyasında niyə `hi = len(a)` yazılır? Son indeks `len(a) - 1` deyil?
+16. Bütün məhsullar seçdiyim aralığa düşsə, axtarış yenə O(log n) vaxt aparacaq?
+17. Bağlı siyahını tərsinə çevirəndə növbəti düyünü ayrıca dəyişəndə saxlamasam, nə baş verər?
+18. Dayanacağa əvvəl 65, sonra 70 yaşlı sərnişin gəlsə, hansı birinci minməlidir?
+19. Python-da `pop(0)` niyə böyük siyahılarda gec işləyir?
+20. İki kitab eyni həş xanasına düşəndə birini digərinin üzərinə yazmadan necə saxlaya bilərəm?
+21. İkili axtarış ağacına ədədləri artan sıra ilə əlavə etsəm, axtarış niyə yavaşlayar?
+22. İki çeşidləmə alqoritmini müqayisə edəndə hər ikisinə eyni siyahını vermək olar, yoxsa surətini çıxarmalıyam?
+23. Python-da yalnız çeşidləməyə sərf olunan vaxtı millisaniyə ilə necə ölçə bilərəm?
+24. Θ ilə orta halın fərqini Insertion Sort üzərində izah edə bilərsən?
+25. Məhsul sayı iki dəfə artanda Insertion Sort-un vaxtı niyə təxminən dörd dəfə artır?
 
 ## Əlavə video dərslər
 
