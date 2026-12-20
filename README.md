@@ -5,7 +5,7 @@ Qarabağ Universiteti, Mühəndislik fakültəsi, Kompüter mühəndisliyi<br>
 Verilənlərin strukturu və alqoritmlər I · Şamil Hümbətov<br>
 Fərdi tətbiqi portfolio və mini-case · Variant B
 
-[25 sual və qısa cavab](SUALLAR.md) · [Video dərslər](#əlavə-video-dərslər) · [Ölçmə nəticələri](results/times.csv)
+[25 nümunə sual](#ai-üçün-25-nümunə-sual) · [Video dərslər](#əlavə-video-dərslər) · [Ölçmə nəticələri](results/times.csv)
 
 Mağazada siçan və qulaqlıq eyni qiymətə, 25 manata satılır. Siçanın reytinqi 4,9, qulaqlığın isə 4,6-dır. Siyahıda əvvəl siçan gəlir. Qiymətə görə çeşidləyəndə bu iki məhsulun yeri dəyişməməlidir. Buna görə testlərdə həm məhsulların sırası, həm də çeşidləmə vaxtı yoxlanıldı.
 
@@ -152,9 +152,33 @@ Ona görə proqramda siyahı Merge Sort ilə sıralanır. Qiymətlər dəyişmə
 
 Bağlı siyahı üçün öz Lab 1 kodumdan istifadə etdim. Codex digər Python nümunələrini və mağaza proqramını yazdı, testləri və vaxt ölçmələrini apardı, qrafiki və hesabatı hazırladı.
 
-## Mövzunu təkrar etmək üçün
+### AI üçün 25 nümunə sual
 
-[25 sual və qısa cavab](SUALLAR.md) bölməsində çeşidləmə, ikili axtarış, laboratoriya nümunələri və vaxt ölçmələri üzrə izahlar var.
+1. Qiymətlər düz sıralanıbsa, nəticə necə səhv ola bilər?
+2. Qiymət niyə qəpiklə saxlanır?
+3. Stabil çeşidləmə eyni qiymətli məhsulları avtomatik olaraq reytinqə görə düzürmü?
+4. Insertion Sort [25, 25, 8] siyahısında neçə sürüşdürmə edir?
+5. Insertion Sort-da `>` işarəsini `>=` ilə əvəz etsək, nə dəyişər?
+6. Merge Sort-da rekursiya nə vaxt dayanır?
+7. Merge Sort bərabər qiymətlərdə niyə sol tərəfi seçir?
+8. Merge Sort [A25, B25, C8] siyahısını necə bölüb birləşdirir?
+9. Eyni nümunədə Quick Sort hansı addımda sıranı pozur?
+10. Quick Sort-da ortadakı elementi seçmək həmişə bərabər bölgü verirmi?
+11. Niyə Quick Sort yalnız kiçik hissə üçün özünü çağırır?
+12. İkili axtarışdan əvvəl siyahı niyə sıralanır?
+13. `lower_bound` [8, 25, 25, 49] siyahısında ilk 25-in indeksini necə tapır?
+14. Aşağı sərhəd 10 manatdırsa, siyahıda 10 mütləq olmalıdır?
+15. Niyə `hi` başlanğıcda `len(a)` olur?
+16. İnterval axtarışı həmişə O(log n) çəkir?
+17. Bağlı siyahını tərsinə çevirəndə növbəti düyünü niyə yadda saxlayırıq?
+18. Dayanacağa 64, 65 və 70 yaşlı sərnişinlər bu sıra ilə gəlsə, kim birinci minər?
+19. Növbədən ilk sərnişini çıxarmaq niyə vaxt aparır?
+20. 101 və 104 eyni həş xanasına düşürsə, kitablar necə ayrılır?
+21. BST-yə 8, 3, 10, 6 əlavə ediləndə 7-ni necə axtarırıq?
+22. Performans testlərində 108 icra sayı necə hesablanıb?
+23. Vaxt ölçməsinə niyə siyahının surətini çıxarmaq daxil edilmir?
+24. Θ orta hal deməkdir?
+25. Təsadüfi girişdə 5 000-dən 10 000 məhsula keçəndə nə dəyişdi?
 
 ## Əlavə video dərslər
 
