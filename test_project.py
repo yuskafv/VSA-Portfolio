@@ -1,4 +1,8 @@
+import os
+import subprocess
+import sys
 import unittest
+from pathlib import Path
 from shop import Product, insertion_sort, merge_sort, quick_sort, price_range
 from portfolio.linkedlist import LinkedList
 from portfolio.queue_lab import Bus
@@ -57,6 +61,32 @@ class ShopTests(unittest.TestCase):
         self.assertEqual(price_range(a, 8, 10), [])
 
 
+class CommandTests(unittest.TestCase):
+    def run_shop(self, low, high):
+        return subprocess.run(
+            [sys.executable, str(Path(__file__).with_name("shop.py")), str(low), str(high)],
+            env=dict(os.environ, PYTHONIOENCODING="cp1252"),
+            capture_output=True, encoding="utf-8"
+        )
+
+    def test_exact_price(self):
+        result = self.run_shop(2500, 2500)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual([line.split()[0] for line in result.stdout.splitlines()[1:]],
+                         ["Siçan", "Qulaqlıq"])
+
+    def test_no_matches(self):
+        result = self.run_shop(801, 2499)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Bu aralıqda məhsul yoxdur.", result.stdout)
+
+    def test_invalid_limits(self):
+        for low, high in [(-1, 5), (5, 4)]:
+            result = self.run_shop(low, high)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("aşağı sərhəd", result.stderr)
+
+
 class PortfolioTests(unittest.TestCase):
     def test_list(self):
         a = LinkedList()
@@ -82,6 +112,13 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual(c.find("101"), "C")
         self.assertEqual(c.find("104"), "B")
         self.assertIsNone(c.find("107"))
+
+    def test_deep_tree(self):
+        root = None
+        for key in range(1500):
+            root = insert(root, key)
+        self.assertTrue(contains(root, 1499))
+        self.assertFalse(contains(root, 1500))
 
     def test_tree(self):
         root = None

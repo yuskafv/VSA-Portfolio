@@ -5,18 +5,20 @@ Qarabağ Universiteti, Mühəndislik fakültəsi, Kompüter mühəndisliyi<br>
 Verilənlərin strukturu və alqoritmlər I · Şamil Hümbətov<br>
 Fərdi tətbiqi portfolio və mini-case · Variant B
 
-[Nümunə promptlar](#süni-intellektdən-istifadə) · [Video dərslər](#əlavə-video-dərslər) · [Ölçmə nəticələri](results/times.csv)
+[AI istifadəsi və promptlar](#süni-intellektdən-istifadə) · [Video dərslər](#əlavə-video-dərslər) · [Ölçmə nəticələri](results/times.csv)
 
 Mağazada siçan və qulaqlıq eyni qiymətə, 25 manata satılır. Siçanın reytinqi 4,9, qulaqlığın isə 4,6-dır. Siyahıda əvvəl siçan gəlir. Qiymətə görə çeşidləyəndə bu iki məhsulun yeri dəyişməməlidir. Buna görə testlərdə həm məhsulların sırası, həm də çeşidləmə vaxtı yoxlanıldı.
 
 ## Proqramı necə işə salmaq olar?
 
-Python 3.12 ilə yoxlanılıb. Əsas proqram və testlər üçün əlavə kitabxana lazım deyil.
+Python 3.12 ilə yoxlanılıb. Əsas proqram və testlər üçün əlavə kitabxana lazım deyil. Son iki əmr qrafik üçündür. Ölçməni təkrarlayanda CSV və qrafik yenilənir. İcra vaxtı kompüterin yükündən asılı olaraq dəyişə bilər.
 
 ```bash
 python shop.py
 python -m unittest -v
 python benchmark.py
+python -m pip install matplotlib
+python plot.py
 ```
 
 [shop.py](shop.py) faylında qiymətlər qəpiklə saxlanır. Məsələn, 25 manat 2500 kimi yazılır. Bu yolla qəpikləri müqayisə edəndə yuvarlaqlaşdırma problemi yaranmır. Nümunədə 8–25 manat aralığında olan məhsullar ekrana çıxır.
@@ -46,6 +48,19 @@ Bağlı siyahının əvvəlinə düyün əlavə etmək Θ(1) vaxt aparır. Son d
 Kataloqda açarın hər simvolu üçün əvvəlki nəticə 37-yə vurulur, simvolun kodu əlavə edilir və cədvəlin ölçüsünə bölünmədən qalıq götürülür. Eyni xanaya düşən kitabları ayırmaq üçün açarın özünü də yoxlayırıq. Sabit uzunluqlu açar və aşağı yük üçün orta axtarış Θ(1), bütün kitablar eyni xanaya düşəndə ən pis hal Θ(n) olur.
 
 Ağacda 6-nı tapmaq üçün 8-dən sola, 3-dən sağa keçirik. Axtarış ən çox ağacın hündürlüyü qədər addım aparır. Balanslı ağacda bu O(log n), ardıcıl artan açarlar daxil ediləndə O(n) olur.
+
+### Portfolio əməliyyatlarının mürəkkəbliyi
+
+Burada n strukturda saxlanan elementlərin sayıdır. Həş cədvəli üçün açarın uzunluğu sabit qəbul edilir. Yaddaş sütunu əməliyyatın istifadə etdiyi əlavə yeri göstərir.
+
+| Əməliyyat | Ən yaxşı hal | Ən pis hal | Əlavə yaddaş |
+|---|---|---|---|
+| Bağlı siyahıda axtarış və ilk uyğun düyünün silinməsi | Θ(1) | Θ(n) | Θ(1) |
+| Siyahını tərsinə çevirmək və ya bütün düyünləri çap etmək | Θ(n) | Θ(n) | Θ(1) |
+| Növbəyə əlavə etmək | Θ(1) | Θ(n), daxili massiv böyüyəndə | Amortizasiya üzrə Θ(1) |
+| Dolu növbənin ilk elementini çıxarmaq | Θ(n) | Θ(n) | Θ(1) |
+| Kataloqda axtarış və ya kitab əlavə etmək | Θ(1) | Θ(n) | Amortizasiya üzrə Θ(1) |
+| Ağacda axtarış və ya açar əlavə etmək | Θ(1) | Θ(n) | Θ(1) |
 
 ## Qiymətə görə çeşidləmə
 
@@ -93,11 +108,11 @@ Insertion Sort-da tərs sıralanmış fərqli qiymətlər üçün sürüşdürm�
 
 ## Testlər
 
-[13 test](test_project.py) keçdi. Dördü portfolio nümunələrini, doqquzu mağaza proqramını yoxlayır.
+[17 test](test_project.py) keçdi. Beş test portfolio nümunələrini, doqquz test mağaza funksiyalarını, üç test isə proqramın terminaldan işə salınmasını yoxlayır.
 
 | Giriş | Gözlənilən və alınan nəticə |
 |---|---|
-| Boş siyahı | Çeşidləmə və axtarış boş siyahı qaytarır |
+| Boş siyahı | Çeşidləmədən sonra siyahı boş qalır, axtarış boş siyahı qaytarır |
 | [7] | [7] |
 | [25, 25, 8] | Qiymətlər artan sıradadır, Quick Sort-da bərabər qiymətli ID-lər yer dəyişir |
 | [1, 0, 1] | [0, 1, 1] |
@@ -106,6 +121,10 @@ Insertion Sort-da tərs sıralanmış fərqli qiymətlər üçün sürüşdürm�
 | [3, 2, 1] | [1, 2, 3] |
 | [4, 7, 1, 3, 4] | [1, 3, 4, 4, 7] |
 | [1, 2, 2, 4, 7] daxilində 2–4 | [2, 2, 4]. Tərs və siyahıdan kənar intervallarda nəticə boşdur. |
+| Terminalda `2500 2500` | Əvvəl siçan, sonra qulaqlıq göstərilir. |
+| Terminalda `801 2499` | “Bu aralıqda məhsul yoxdur.” mesajı görünür. |
+| Terminalda `-1 5` və ya `5 4` | Proqram səhv mesajı verir və 2 kodu ilə dayanır. |
+| Ağaca 0-dan 1499-a qədər açarların ardıcıl əlavə edilməsi | 1499 tapılır, 1500 tapılmır. |
 
 ## Ölçmələr
 
@@ -144,19 +163,35 @@ Ona görə proqramda siyahı Merge Sort ilə sıralanır. Qiymətlər dəyişmə
 
 ## Texniki refleksiya
 
+Əlavə sınaqda ağaca 1 500 açarı artan sıra ilə daxil edəndə `RecursionError` yarandı. Hər yeni açar sağ budağa düşdüyü üçün ağac zəncir kimi uzanırdı. `insert` funksiyasında rekursiya dövrlə əvəz olundu. İndi eyni test keçir, amma ağac balanslaşdırılmadığı üçün bir əlavəetmə hələ də Θ(n) vaxt apara bilər.
+
+Windows-da çıxış kanalı CP1252 kodlaşdırmasından istifadə edəndə bəzi Azərbaycan hərfləri `UnicodeEncodeError` yaradırdı. Terminal çıxışı üçün UTF-8 seçildi. Testlər proqramı ayrıca prosesdə işə salıb həm nəticəni, həm də səhv mesajını yoxlayır.
+
 Ən asan gözdən qaçan səhv eyni qiymətli məhsullarla bağlı idi. Testdə təkcə qiymətlərə baxsaydıq, hər üç üsul düzgün görünərdi. ID-ləri də yoxlayanda Quick Sort-un niyə uyğun olmadığı aydın oldu. Digər məhdudiyyət Merge Sort-da siyahının hissələrə köçürülməsidir.
 
 10 milyondan çox məhsul üçün əvvəlcə bir köməkçi massiv ayırıb bütün birləşdirmələrdə ondan istifadə edərdim. Məlumat operativ yaddaşa sığmasa, hissələri ayrıca çeşidləyib diskə yazardım. Sonra hissələri birləşdirərkən bərabər qiymətlər üçün ilkin sıra nömrəsini də nəzərə alardım. Bu ölçüdə sınaq aparılmayıb.
 
 ## Süni intellektdən istifadə
 
-### Mağaza və məhsullar
+Codex-dən istifadə etdiyim mərhələlər və sorğuların qısa məzmunu aşağıda verilib.
+
+| Mərhələ | Sorğunun məzmunu | Görülən iş |
+|---|---|---|
+| Planlaşdırma | Tapşırığın tələblərini ayır və iş planı qur. | Portfolio mövzuları və Variant B üçün görüləcək işlər müəyyənləşdirildi. |
+| Proqramlaşdırma və hesabat | Əvvəlki laboratoriyaları nəzərə alaraq layihəni Python-da hazırla və ikinci kurs səviyyəsində izah et. | Codex mağaza proqramını, növbə, kataloq və ağac nümunələrini, testləri, ölçmə və qrafik kodunu, hesabatı hazırladı. Bağlı siyahının alqoritmi Lab 1 işimdəndir. |
+| Yoxlama və düzəliş | Kodu işə sal, səhvləri tap və tapşırıqda çatışmayan hissələri tamamla. | Codex testləri və ölçmələri işə saldı, ağaca əlavəetməni və mətn çıxışını düzəltdi, dörd yeni testlə nəticəni yoxladı. |
+
+### Nümunə promptlar
+
+Aşağıdakı 30 prompt layihə hazırlandıqdan sonra mövzuları məşq etmək üçün tərtib olunub.
+
+#### Mağaza və məhsullar
 
 1. Python-da kiçik bir mağaza proqramı yazıram. Məhsulun ID-si, adı, qiyməti və reytinqi olsun. Bunun üçün sadə bir `Product` sinfi necə yaza bilərəm?
 2. Qiyməti qəpiklə saxlamaq istəyirəm. Elə et ki, 0 qəbul olunsun, mənfi qiymət yazanda isə `ValueError` çıxsın.
 3. Siçan və qulaqlıq 25 manat, kabel 8 manat, klaviatura 49 manatdır. Bu məhsullardan reytinqi yüksək olanın əvvəl gəldiyi bir siyahı düzəlt. Siçanın reytinqi 4.9, qulaqlığınkı 4.6 olsun.
 
-### Qiymətə görə sıralama
+#### Qiymətə görə sıralama
 
 4. Hazır `sort()` və `sorted()` funksiyalarından istifadə etmədən məhsulları ucuzdan bahaya necə düzə bilərəm? Əvvəlcə Insertion Sort ilə yaz.
 5. Kabel 8 manatdır, amma siyahıda üçüncüdür. Insertion Sort onu birinci yerə gətirəndə hansı məhsullar sağa sürüşür? Dövrün hər addımını göstər.
@@ -166,7 +201,7 @@ Ona görə proqramda siyahı Merge Sort ilə sıralanır. Qiymətlər dəyişmə
 9. Müqayisə üçün Quick Sort da yazaq. Ortadakı məhsulun qiymətini dayaq kimi seç. Soldan və sağdan başlayan iki indeksin necə hərəkət etdiyini göstər.
 10. Quick Sort-da hər iki hissə üçün funksiyanı yenidən çağırıram. Kodu necə dəyişə bilərəm ki, yalnız kiçik hissə üçün rekursiya işləsin, böyük hissə isə dövrlə davam etsin?
 
-### Qiymət filtri
+#### Qiymət filtri
 
 11. Sıralanmış qiymətlər `[800, 2500, 2500, 4900]` şəklindədir. İkili axtarışla birinci 2500-ün indeksini necə tapım? Funksiya məhsul siyahısı ilə işləsin.
 12. Ən aşağı qiymət kimi 1000 yazanda siyahıda bu qiymət yoxdur. `lower_bound` funksiyasını elə yaz ki, 1000-dən baha olan ilk məhsulun indeksini qaytarsın. Belə məhsul da yoxdursa, nə qaytarmalıdır?
@@ -174,14 +209,14 @@ Ona görə proqramda siyahı Merge Sort ilə sıralanır. Qiymətlər dəyişmə
 14. Proqramı `python shop.py 800 2500` əmri ilə işlətmək istəyirəm. Bu iki ədədi terminaldan necə oxuyum? Birinci ədəd mənfidirsə və ya ikincidən böyükdürsə, səhv mesajı göstər.
 15. Tapılan məhsulların adını, qiymətini və reytinqini ayrı sütunlarda çap et. 2500 qəpik ekranda `25.00 AZN` kimi görünsün. Heç nə tapılmasa, bunu da yaz.
 
-### Laboratoriya tapşırıqları
+#### Laboratoriya tapşırıqları
 
 16. Lab 1-də yazdığım bağlı siyahının kodunu göndərirəm. `reverse` funksiyasını üç düyün üzərində izah et. Hər addımda növbəti düyünü harada saxladığımı göstər.
 17. Avtobusa əvvəlcə yaşı 65 və daha çox olanlar minməlidir. Hər qrupda kim tez gəlibsə, o da tez minsin. Bunu iki növbə ilə Python-da necə yazım?
 18. Kitabları ISBN-ə görə tapmaq üçün sadə həş cədvəli yaz. İki kitab eyni xanaya düşəndə hər ikisini orada saxla və axtarışın necə işlədiyini göstər.
 19. İkili axtarış ağacına 8, 3 və 10 əlavə etmək, sonra 3-ü axtarmaq istəyirəm. `insert` və `contains` funksiyalarını yaz və hansı düyünlərə baxıldığını göstər.
 
-### Testlər və vaxt ölçmələri
+#### Testlər və vaxt ölçmələri
 
 20. `unittest` ilə hər üç sıralama funksiyasını necə yoxlayım? Boş siyahı, tək məhsul, artan və azalan qiymətlər üçün testlər yaz.
 21. Qiymətlər düz sıralansa da, eyni qiymətli iki məhsul yerini dəyişə bilər. Bunu məhsulların ID-ləri ilə yoxlayan test yaz. Hər üç üsulun nəticəsini müqayisə et.
@@ -190,7 +225,7 @@ Ona görə proqramda siyahı Merge Sort ilə sıralanır. Qiymətlər dəyişmə
 24. Üç ölçməni və onların ortasını `results/times.csv` faylına yaz. Eyni qiymətli məhsulların ilkin sırasının neçə sınaqda qorunduğunu da ayrıca sütunda göstər.
 25. CSV faylını oxuyub `matplotlib` ilə hər giriş sırası üçün ayrıca qrafik çək. Üfüqi oxda məhsul sayı, şaquli oxda orta vaxt olsun. Vaxtlar çox fərqləndiyi üçün loqarifmik miqyasdan istifadə et və şəkli `results/times.png` kimi saxla.
 
-### Kodun yoxlanması və yekun düzəlişlər
+#### Kodun yoxlanması və yekun düzəlişlər
 
 26. Layihədəki faylları birlikdə yoxla. `benchmark.py` və `test_project.py` birbaşa `shop.py`-dəki funksiyalardan istifadə etsin. `shop.py` faylını import edəndə mağaza nümunəsi ekrana çıxmasın.
 27. Kodu səliqəyə sal. Təkrarlanan hissələri ayrıca funksiyalara çıxar, qarışıq dəyişən adlarını aydınlaşdır. Yalnız başa düşülməsi çətin olan yerlərə qısa şərh yaz. Dəyişiklikdən əvvəl və sonra testləri işə sal ki, nəticələri müqayisə edək.

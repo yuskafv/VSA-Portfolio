@@ -17,6 +17,7 @@ def insertion_sort(a):
     for i in range(1, len(a)):
         item = a[i]
         j = i - 1
+        # Bərabər qiymətli məhsulu sürüşdürmürük.
         while j >= 0 and a[j].price > item.price:
             a[j + 1] = a[j]
             j -= 1
@@ -67,6 +68,7 @@ def quick_sort(a):
 
 
 def lower_bound(a, price):
+    """İlk uyğun indeksi qaytarır. Bütün qiymətlər kiçikdirsə, nəticə len(a) olur."""
     lo, hi = 0, len(a)
     while lo < hi:
         mid = (lo + hi) // 2
@@ -89,6 +91,10 @@ def price_range(a, low, high):
 
 if __name__ == "__main__":
     import argparse
+    import sys
+
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
 
     parser = argparse.ArgumentParser(description="Qiymət aralığı (qəpiklə)")
     parser.add_argument("low", type=int, nargs="?", default=800)

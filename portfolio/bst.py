@@ -7,10 +7,19 @@ class Node:
 def insert(root, key):
     if root is None:
         return Node(key)
-    if key < root.key:
-        root.left = insert(root.left, key)
-    elif key > root.key:
-        root.right = insert(root.right, key)
+    # Ardıcıl açarlarda ağac çox dərin ola bilər.
+    node = root
+    while key != node.key:
+        if key < node.key:
+            if node.left is None:
+                node.left = Node(key)
+                break
+            node = node.left
+        else:
+            if node.right is None:
+                node.right = Node(key)
+                break
+            node = node.right
     return root
 
 

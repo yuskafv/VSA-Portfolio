@@ -29,6 +29,9 @@ class Bus:
 
 
 if __name__ == "__main__":
+    import sys
+
+    sys.stdout.reconfigure(encoding="utf-8")
     bus = Bus()
     bus.add("Aydın", 20)
     bus.add("Sona", 65)

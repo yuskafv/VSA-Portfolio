@@ -26,6 +26,9 @@ class Catalog:
 
 
 if __name__ == "__main__":
+    import sys
+
+    sys.stdout.reconfigure(encoding="utf-8")
     books = Catalog(3)
     books.add("101", "Ana")
     books.add("104", "Dəli Kür")
