@@ -5,7 +5,9 @@ Qarabağ Universiteti, Mühəndislik fakültəsi, Kompüter mühəndisliyi<br>
 Verilənlərin strukturu və alqoritmlər I · Şamil Hümbətov<br>
 Fərdi tətbiqi portfolio və mini-case · Variant B
 
-Mağazada siçan və qulaqlıq eyni qiymətə, 25 manata satılır. Siçanın reytinqi 4,9, qulaqlığın isə 4,6-dır. Siyahıda əvvəl siçan gəlir. Qiymətə görə çeşidləyəndə bu iki məhsulun yeri dəyişməməlidir. Üç alqoritmi müqayisə edərkən həm bu şərti, həm də sərf olunan vaxtı yoxladım.
+[25 sual və qısa cavab](SUALLAR.md) · [Video dərslər](#əlavə-video-dərslər) · [Ölçmə nəticələri](results/times.csv)
+
+Mağazada siçan və qulaqlıq eyni qiymətə, 25 manata satılır. Siçanın reytinqi 4,9, qulaqlığın isə 4,6-dır. Siyahıda əvvəl siçan gəlir. Qiymətə görə çeşidləyəndə bu iki məhsulun yeri dəyişməməlidir. Buna görə testlərdə həm məhsulların sırası, həm də çeşidləmə vaxtı yoxlanıldı.
 
 ## Proqramı necə işə salmaq olar?
 
@@ -63,6 +65,16 @@ Bu səbəbdən mağaza üçün **Merge Sort** seçdim. Girişdə məhsulların a
 
 Hər sorğuda siyahını başdan oxumaq olar. Bir dəfə çeşidləyib çoxlu sorğu verəndə isə ikili axtarış sərfəlidir. `lower_bound` qiyməti aşağı sərhəddən kiçik olmayan ilk məhsulun indeksini tapır. Sonra qiymət yuxarı sərhədi keçənə qədər məhsullar nəticəyə əlavə olunur. Beləliklə, 25–25 manat sorğusunda hər iki məhsul tapılır.
 
+Məsələn, 10–30 manat aralığını axtaranda siyahıda 10 manatlıq məhsul yoxdur. Buna baxmayaraq, axtarış düzgün işləyir.
+
+| Addım | Yoxlanılan qiymət | Qərar |
+|---|---|---|
+| 1 | 2-ci indeksdə 25 manat | 10-dan böyükdür. Daha solda uyğun məhsul ola bilər. |
+| 2 | 1-ci indeksdə 25 manat | Axtarışı sola davam etdiririk. |
+| 3 | 0-cı indeksdə 8 manat | 10-dan kiçikdir. İlk uyğun indeks 1-dir. |
+
+1-ci indeksdən başlayaraq hər iki 25 manatlıq məhsulu götürürük. 49 manat yuxarı sərhədi keçdiyi üçün dayanırıq. Bu nümunəni `python shop.py 1000 3000` əmri ilə yoxlamaq olar.
+
 ## Vaxt və yaddaş
 
 Burada n məhsulların, k isə sorğuya uyğun gələn məhsulların sayıdır. O yuxarı, Ω aşağı sərhədi göstərir. Hər iki sərhəd eyni böyümə sürətini verəndə Θ yazılır. Məsələn, Merge Sort üçün həm O(n log n), həm də Ω(n log n) doğrudur.
@@ -73,7 +85,9 @@ Burada n məhsulların, k isə sorğuya uyğun gələn məhsulların sayıdır. 
 | Merge Sort | Θ(n log n) | Θ(n log n) | Θ(n log n) | Θ(n) |
 | Quick Sort | Θ(n log n) | Θ(n log n) | Θ(n²) | O(log n) |
 | İlk uyğun indeks | Θ(log n) | Θ(log n) | Θ(log n) | Θ(1) |
-| İnterval üzrə axtarış | Θ(log n + k) | Θ(log n + k) | Θ(n) bütün məhsullar uyğun gələndə | O(k + 1) |
+| İnterval üzrə axtarış | Θ(log n), k = 0 | Θ(log n + E[k]) | Θ(n), k = n | O(k + 1) |
+
+E[k] bir sorğuda gözlənilən orta nəticə sayıdır. Məsələn, yalnız bir neçə məhsul qaytaran sorğuda vaxtın əsas hissəsi ilk indeksin axtarışına gedir.
 
 Insertion Sort-da tərs sıralanmış fərqli qiymətlər üçün sürüşdürmələrin sayı 1 + 2 + ... + (n − 1) olur. Merge Sort-da hər bölünmə səviyyəsində ümumilikdə n element birləşdirilir. Quick Sort-da hissələr çox qeyri-bərabər alınsa, vaxt kvadratik ola bilər. Kodda kiçik hissə rekursiya ilə, böyük hissə dövrlə emal olunur. Bu, çağırışların dərinliyini məhdudlaşdırır.
 
@@ -94,6 +108,8 @@ Insertion Sort-da tərs sıralanmış fərqli qiymətlər üçün sürüşdürm�
 | [1, 2, 2, 4, 7] daxilində 2–4 | [2, 2, 4]. Tərs və siyahıdan kənar intervallarda nəticə boşdur. |
 
 ## Ölçmələr
+
+Dörd ölçü, üç giriş sırası və üç alqoritm üçün hər sınaq üç dəfə aparılıb. Bu, cəmi **108 çeşidləmə** edir. Təsadüfi qiymətlər üçün `Random(25)` istifadə olunub. Artan və azalan girişlərdə hər qiymət beş dəfə təkrarlanır. Beləliklə, əvvəlcədən sıralanmış siyahıda da stabilliyi yoxlamaq olur.
 
 [benchmark.py](benchmark.py) hər üsula eyni siyahının surətini verir. Vaxt `perf_counter_ns` ilə ölçülür. Siyahının hazırlanması, surətinin çıxarılması və nəticənin yoxlanması vaxta daxil deyil. Hər sınaq üç dəfə təkrarlandı. Cədvəldə orta müddət millisaniyə ilə göstərilib. Mühit Windows 11, Python 3.12.8 idi.
 
@@ -120,6 +136,12 @@ Insertion Sort-da tərs sıralanmış fərqli qiymətlər üçün sürüşdürm�
 
 Qrafiki yeniləmək üçün ölçmədən sonra `python -m pip install matplotlib` və `python plot.py` əmrlərini işlətmək olar.
 
+## Nəticə
+
+10 000 təsadüfi məhsulda Quick Sort orta hesabla 9,30 ms, Merge Sort isə 14,22 ms çəkdi. Quick Sort təxminən 4,92 ms vaxt qazandırdı, amma üç təkrarın hər birində eyni qiymətli məhsulların sırasını dəyişdi. Mağaza üçün bu fərq vacibdir. Müştəri qiymət filtrini seçəndə eyni qiymətə olan məhsullar əvvəlki reytinq sırasını saxlamalıdır.
+
+Ona görə proqramda siyahı Merge Sort ilə sıralanır. Qiymətlər dəyişmədikcə həmin siyahı üzərində müxtəlif intervalları yenidən çeşidləmə aparmadan axtarmaq olar.
+
 ## Texniki refleksiya
 
 Ən asan gözdən qaçan səhv eyni qiymətli məhsullarla bağlı idi. Testdə təkcə qiymətlərə baxsaydıq, hər üç üsul düzgün görünərdi. ID-ləri də yoxlayanda Quick Sort-un niyə uyğun olmadığı aydın oldu. Digər məhdudiyyət Merge Sort-da siyahının hissələrə köçürülməsidir.
@@ -130,9 +152,21 @@ Qrafiki yeniləmək üçün ölçmədən sonra `python -m pip install matplotlib
 
 Bağlı siyahı üçün öz Lab 1 kodumdan istifadə etdim. Codex digər Python nümunələrini və mağaza proqramını yazdı, testləri və vaxt ölçmələrini apardı, qrafiki və hesabatı hazırladı.
 
-### Mövzunu öyrənmək üçün nümunə suallar
+## Mövzunu təkrar etmək üçün
 
-- Merge Sort-da qiymətlər bərabər olanda niyə soldakı məhsulu seçirik?
-- Quick Sort eyni qiymətli iki məhsulun sırasını necə dəyişə bilər?
-- İkili axtarışla eyni qiymətli məhsulların birincisini necə tapa bilərəm?
-- Python-da yalnız çeşidləməyə sərf olunan vaxtı millisaniyə ilə necə ölçə bilərəm?
+[25 sual və qısa cavab](SUALLAR.md) bölməsində çeşidləmə, ikili axtarış, laboratoriya nümunələri və vaxt ölçmələri üzrə izahlar var.
+
+## Əlavə video dərslər
+
+Dərslər ingilis dilindədir. Bəzi videolarda kod başqa dildə yazılıb. Müqayisə üçün hər mövzunun qarşısında layihədəki uyğun hissə göstərilib.
+
+| YouTube dərsi | Kanal | Layihədə nəyə baxmaq olar? |
+|---|---|---|
+| [Insertion Sort](https://www.youtube.com/watch?v=8mJ-OhcfpYg) | Bro Code | [Sürüşdürmə şərti](shop.py) |
+| [Merge Sort](https://www.youtube.com/watch?v=TzeBrDU-JaY) | mycodeschool | [İki hissənin birləşdirilməsi](shop.py) |
+| [Quick Sort](https://www.youtube.com/watch?v=COk73cpQbFQ) | mycodeschool | [Dayaq qiyməti və bölgü](shop.py) |
+| [İkili axtarışda ilk və son mövqe](https://www.youtube.com/watch?v=OE7wUUpJw6I) | mycodeschool | [İlk uyğun qiymətin tapılması](shop.py) |
+| [Bağlı siyahı](https://www.youtube.com/watch?v=NobHlGUjV3g) | mycodeschool | [Düyünlər arasındakı əlaqə](portfolio/linkedlist.py) |
+| [Növbə](https://www.youtube.com/watch?v=XuCbpw6Bj1U) | mycodeschool | [Sərnişinlərin minmə sırası](portfolio/queue_lab.py) |
+| [Həş cədvəlləri](https://www.youtube.com/watch?v=nvzVHwrrub0) | CS50 | [Eyni xanaya düşən kitablar](portfolio/catalog.py) |
+| [İkili axtarış ağacı](https://www.youtube.com/watch?v=pYT9F8_LFTM) | mycodeschool | [Ağacda açar axtarışı](portfolio/bst.py) |
