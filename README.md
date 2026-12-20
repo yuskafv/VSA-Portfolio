@@ -5,7 +5,7 @@ Qarabağ Universiteti, Mühəndislik fakültəsi, Kompüter mühəndisliyi<br>
 Verilənlərin strukturu və alqoritmlər I · Şamil Hümbətov<br>
 Fərdi tətbiqi portfolio və mini-case · Variant B
 
-[25 nümunə sual](#ai-üçün-25-nümunə-sual) · [Video dərslər](#əlavə-video-dərslər) · [Ölçmə nəticələri](results/times.csv)
+[Nümunə promptlar](#süni-intellektdən-istifadə) · [Video dərslər](#əlavə-video-dərslər) · [Ölçmə nəticələri](results/times.csv)
 
 Mağazada siçan və qulaqlıq eyni qiymətə, 25 manata satılır. Siçanın reytinqi 4,9, qulaqlığın isə 4,6-dır. Siyahıda əvvəl siçan gəlir. Qiymətə görə çeşidləyəndə bu iki məhsulun yeri dəyişməməlidir. Buna görə testlərdə həm məhsulların sırası, həm də çeşidləmə vaxtı yoxlanıldı.
 
@@ -150,19 +150,13 @@ Ona görə proqramda siyahı Merge Sort ilə sıralanır. Qiymətlər dəyişmə
 
 ## Süni intellektdən istifadə
 
-Lab 1-dən götürülən bağlı siyahı istisna olmaqla, Python kodunu və hesabatı Codex hazırladı. Testləri və vaxt ölçmələrini də Codex icra etdi.
-
-### AI üçün 25 nümunə sual
-
-Aşağıdakı promptlar layihəni addım-addım hazırlamaq üçün nümunələrdir. Hər növbəti sualı verəndə əvvəlki addımda yazdığın kodu da paylaşa bilərsən.
-
-#### Mağaza və məhsullar
+### Mağaza və məhsullar
 
 1. Python-da kiçik bir mağaza proqramı yazıram. Məhsulun ID-si, adı, qiyməti və reytinqi olsun. Bunun üçün sadə bir `Product` sinfi necə yaza bilərəm?
 2. Qiyməti qəpiklə saxlamaq istəyirəm. Elə et ki, 0 qəbul olunsun, mənfi qiymət yazanda isə `ValueError` çıxsın.
 3. Siçan və qulaqlıq 25 manat, kabel 8 manat, klaviatura 49 manatdır. Bu məhsullardan reytinqi yüksək olanın əvvəl gəldiyi bir siyahı düzəlt. Siçanın reytinqi 4.9, qulaqlığınkı 4.6 olsun.
 
-#### Qiymətə görə sıralama
+### Qiymətə görə sıralama
 
 4. Hazır `sort()` və `sorted()` funksiyalarından istifadə etmədən məhsulları ucuzdan bahaya necə düzə bilərəm? Əvvəlcə Insertion Sort ilə yaz.
 5. Kabel 8 manatdır, amma siyahıda üçüncüdür. Insertion Sort onu birinci yerə gətirəndə hansı məhsullar sağa sürüşür? Dövrün hər addımını göstər.
@@ -172,7 +166,7 @@ Aşağıdakı promptlar layihəni addım-addım hazırlamaq üçün nümunələr
 9. Müqayisə üçün Quick Sort da yazaq. Ortadakı məhsulun qiymətini dayaq kimi seç. Soldan və sağdan başlayan iki indeksin necə hərəkət etdiyini göstər.
 10. Quick Sort-da hər iki hissə üçün funksiyanı yenidən çağırıram. Kodu necə dəyişə bilərəm ki, yalnız kiçik hissə üçün rekursiya işləsin, böyük hissə isə dövrlə davam etsin?
 
-#### Qiymət filtri
+### Qiymət filtri
 
 11. Sıralanmış qiymətlər `[800, 2500, 2500, 4900]` şəklindədir. İkili axtarışla birinci 2500-ün indeksini necə tapım? Funksiya məhsul siyahısı ilə işləsin.
 12. Ən aşağı qiymət kimi 1000 yazanda siyahıda bu qiymət yoxdur. `lower_bound` funksiyasını elə yaz ki, 1000-dən baha olan ilk məhsulun indeksini qaytarsın. Belə məhsul da yoxdursa, nə qaytarmalıdır?
@@ -180,14 +174,14 @@ Aşağıdakı promptlar layihəni addım-addım hazırlamaq üçün nümunələr
 14. Proqramı `python shop.py 800 2500` əmri ilə işlətmək istəyirəm. Bu iki ədədi terminaldan necə oxuyum? Birinci ədəd mənfidirsə və ya ikincidən böyükdürsə, səhv mesajı göstər.
 15. Tapılan məhsulların adını, qiymətini və reytinqini ayrı sütunlarda çap et. 2500 qəpik ekranda `25.00 AZN` kimi görünsün. Heç nə tapılmasa, bunu da yaz.
 
-#### Laboratoriya tapşırıqları
+### Laboratoriya tapşırıqları
 
 16. Lab 1-də yazdığım bağlı siyahının kodunu göndərirəm. `reverse` funksiyasını üç düyün üzərində izah et. Hər addımda növbəti düyünü harada saxladığımı göstər.
 17. Avtobusa əvvəlcə yaşı 65 və daha çox olanlar minməlidir. Hər qrupda kim tez gəlibsə, o da tez minsin. Bunu iki növbə ilə Python-da necə yazım?
 18. Kitabları ISBN-ə görə tapmaq üçün sadə həş cədvəli yaz. İki kitab eyni xanaya düşəndə hər ikisini orada saxla və axtarışın necə işlədiyini göstər.
 19. İkili axtarış ağacına 8, 3 və 10 əlavə etmək, sonra 3-ü axtarmaq istəyirəm. `insert` və `contains` funksiyalarını yaz və hansı düyünlərə baxıldığını göstər.
 
-#### Testlər və vaxt ölçmələri
+### Testlər və vaxt ölçmələri
 
 20. `unittest` ilə hər üç sıralama funksiyasını necə yoxlayım? Boş siyahı, tək məhsul, artan və azalan qiymətlər üçün testlər yaz.
 21. Qiymətlər düz sıralansa da, eyni qiymətli iki məhsul yerini dəyişə bilər. Bunu məhsulların ID-ləri ilə yoxlayan test yaz. Hər üç üsulun nəticəsini müqayisə et.
@@ -195,6 +189,14 @@ Aşağıdakı promptlar layihəni addım-addım hazırlamaq üçün nümunələr
 23. Hər alqoritmi eyni siyahının ayrıca surətində üç dəfə işə sal. `perf_counter_ns()` ilə yalnız sıralama vaxtını ölç. Nəticəni millisaniyəyə necə çevirim?
 24. Üç ölçməni və onların ortasını `results/times.csv` faylına yaz. Eyni qiymətli məhsulların ilkin sırasının neçə sınaqda qorunduğunu da ayrıca sütunda göstər.
 25. CSV faylını oxuyub `matplotlib` ilə hər giriş sırası üçün ayrıca qrafik çək. Üfüqi oxda məhsul sayı, şaquli oxda orta vaxt olsun. Vaxtlar çox fərqləndiyi üçün loqarifmik miqyasdan istifadə et və şəkli `results/times.png` kimi saxla.
+
+### Kodun yoxlanması və yekun düzəlişlər
+
+26. Layihədəki faylları birlikdə yoxla. `benchmark.py` və `test_project.py` birbaşa `shop.py`-dəki funksiyalardan istifadə etsin. `shop.py` faylını import edəndə mağaza nümunəsi ekrana çıxmasın.
+27. Kodu səliqəyə sal. Təkrarlanan hissələri ayrıca funksiyalara çıxar, qarışıq dəyişən adlarını aydınlaşdır. Yalnız başa düşülməsi çətin olan yerlərə qısa şərh yaz. Dəyişiklikdən əvvəl və sonra testləri işə sal ki, nəticələri müqayisə edək.
+28. Qiymət filtrində səhv olub-olmadığını yoxla. Məsələn, `python shop.py 2500 2500` yazanda həm siçan, həm də qulaqlıq görünməlidir. Sərhədləri tərsinə verəndə və aralıqda məhsul olmayanda nə baş verdiyini də yoxla.
+29. Səhv tapsan, əvvəlcə onu təkrarlayan test yaz. Sonra səhvin səbəbini sadə dillə izah et, kodu düzəlt və bütün testləri yenidən işə sal. Hansı testin əvvəl uğursuz olduğunu və düzəlişdən sonra necə nəticə verdiyini göstər.
+30. Layihəni ilk dəfə açan biri kimi README-dəki əmrləri ardıcıllıqla işə sal. `benchmark.py`-nin yaratdığı CSV faylını `plot.py` oxuya bilirmi? Qrafikdəki rəqəmləri və hesabatdakı nəticələri eyni ölçmələrlə tutuşdur. Çatışmayan addımları və işləməyən keçidləri düzəlt.
 
 ## Əlavə video dərslər
 
