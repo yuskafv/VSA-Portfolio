@@ -175,8 +175,6 @@ Windows-da çıxış kanalı CP1252 kodlaşdırmasından istifadə edəndə bəz
 
 ### Nümunə promptlar
 
-Aşağıdakı 30 prompt layihə hazırlandıqdan sonra mövzuları məşq etmək üçün tərtib olunub.
-
 #### Mağaza və məhsullar
 
 1. Python-da kiçik bir mağaza proqramı yazıram. Məhsulun ID-si, adı, qiyməti və reytinqi olsun. Bunun üçün sadə bir `Product` sinfi necə yaza bilərəm?
